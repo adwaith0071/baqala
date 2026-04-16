@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXE — Modern E-Commerce</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="#" class="logo" onclick="showPage('home')">LUXE</a>
+      <nav class="nav">
+        <a href="#" class="nav-link active" data-page="home" onclick="showPage('home')">Home</a>
+        <a href="#" class="nav-link" data-page="products" onclick="showPage('products')">Shop</a>
+        <a href="#" class="nav-link" data-page="about" onclick="showPage('about')">About</a>
+        <a href="#" class="nav-link" data-page="contact" onclick="showPage('contact')">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn search-toggle" onclick="toggleSearch()" aria-label="Search">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <button class="icon-btn" onclick="showPage('wishlist')" aria-label="Wishlist">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="badge wishlist-badge" id="wishlistBadge">0</span>
+        </button>
+        <button class="icon-btn" onclick="showPage('cart')" aria-label="Cart">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="badge" id="cartBadge">0</span>
+        </button>
+        <button class="icon-btn" onclick="showPage('profile')" aria-label="Profile">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+        <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <!-- Search Bar -->
+    <div class="search-bar" id="searchBar">
+      <input type="text" placeholder="Search products..." id="searchInput" onkeyup="filterProducts()">
+      <button onclick="toggleSearch()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#" onclick="showPage('home'); toggleMobileMenu()">Home</a>
+      <a href="#" onclick="showPage('products'); toggleMobileMenu()">Shop</a>
+      <a href="#" onclick="showPage('about'); toggleMobileMenu()">About</a>
+      <a href="#" onclick="showPage('contact'); toggleMobileMenu()">Contact</a>
+      <a href="#" onclick="showPage('profile'); toggleMobileMenu()">Profile</a>
+    </div>
+  </header>
+
+  <!-- ========== NOTIFICATION TOAST ========== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ========== HOME PAGE ========== -->
+  <main class="page active" id="page-home">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-tag">New Collection 2026</span>
+        <h1 class="hero-title">Discover Your <br><span class="gradient-text">Perfect Style</span></h1>
+        <p class="hero-subtitle">Curated premium products with modern aesthetics. Elevate your everyday with LUXE.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" onclick="showPage('products')">Shop Now</button>
+          <button class="btn btn-outline btn-lg" onclick="showPage('about')">Learn More</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-number">12K+</span><span class="stat-label">Products</span></div>
+          <div class="stat"><span class="stat-number">8K+</span><span class="stat-label">Customers</span></div>
+          <div class="stat"><span class="stat-number">99%</span><span class="stat-label">Satisfaction</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card hero-card-1">
+          <img class="hero-card-img" src="https://images.pexels.com/photos/3587478/pexels-photo-3587478.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Premium Headphones">
+          <span>Premium Headphones</span>
+        </div>
+        <div class="hero-card hero-card-2">
+          <img class="hero-card-img" src="https://images.pexels.com/photos/437037/pexels-photo-437037.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Smart Watch">
+          <span>Smart Watch</span>
+        </div>
+        <div class="hero-card hero-card-3">
+          <img class="hero-card-img" src="https://images.pexels.com/photos/3780681/pexels-photo-3780681.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Wireless Earbuds">
+          <span>Wireless Earbuds</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Shop by Category</h2>
+          <p class="section-subtitle">Browse our curated collections</p>
+        </div>
+        <div class="categories-grid">
+          <div class="category-card" onclick="filterByCategory('electronics')">
+            <div class="category-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+              <svg width="32" height="32" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+            </div>
+            <h3>Electronics</h3>
+            <p>Latest gadgets & tech</p>
+          </div>
+          <div class="category-card" onclick="filterByCategory('fashion')">
+            <div class="category-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+              <svg width="32" height="32" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2 12 5.5 8 2l-4.38 1.46a2 2 0 0 0-1.34 2.23l2.1 12.6A2 2 0 0 0 6.35 20h11.3a2 2 0 0 0 1.97-1.71l2.1-12.6a2 2 0 0 0-1.34-2.23z"/></svg>
+            </div>
+            <h3>Fashion</h3>
+            <p>Trending styles</p>
+          </div>
+          <div class="category-card" onclick="filterByCategory('home')">
+            <div class="category-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+              <svg width="32" height="32" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3>Home & Living</h3>
+            <p>Decor & essentials</p>
+          </div>
+          <div class="category-card" onclick="filterByCategory('accessories')">
+            <div class="category-icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+              <svg width="32" height="32" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <h3>Accessories</h3>
+            <p>Complete your look</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Featured Products</h2>
+          <p class="section-subtitle">Handpicked favorites just for you</p>
+        </div>
+        <div class="products-grid" id="featuredProducts"></div>
+        <div class="section-footer">
+          <button class="btn btn-outline" onclick="showPage('products')">View All Products</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promo Banner -->
+    <section class="promo-banner">
+      <div class="container">
+        <div class="promo-content">
+          <span class="promo-tag">Limited Time Offer</span>
+          <h2>Get 30% Off Your First Order</h2>
+          <p>Use code <strong>LUXE30</strong> at checkout. Don't miss out!</p>
+          <button class="btn btn-primary btn-lg" onclick="showPage('products')">Shop the Sale</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">What Our Customers Say</h2>
+          <p class="section-subtitle">Real reviews from real people</p>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"Absolutely love the quality! The packaging was beautiful and delivery was super fast."</p>
+            <div class="testimonial-author">
+              <div class="avatar" style="background: linear-gradient(135deg, #667eea, #764ba2);">S</div>
+              <div><strong>Sarah M.</strong><span>Verified Buyer</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"LUXE has become my go-to store. The curation is top-notch and prices are fair."</p>
+            <div class="testimonial-author">
+              <div class="avatar" style="background: linear-gradient(135deg, #f093fb, #f5576c);">J</div>
+              <div><strong>James R.</strong><span>Verified Buyer</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+            <p>"Great customer service! They helped me pick the perfect gift. Will definitely return."</p>
+            <div class="testimonial-author">
+              <div class="avatar" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">A</div>
+              <div><strong>Aisha K.</strong><span>Verified Buyer</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== PRODUCTS PAGE ========== -->
+  <main class="page" id="page-products">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">All Products</h2>
+          <p class="section-subtitle" id="productCount">Showing all products</p>
+        </div>
+        <div class="shop-layout">
+          <!-- Filters Sidebar -->
+          <aside class="filters-sidebar" id="filtersSidebar">
+            <div class="filter-group">
+              <h4>Category</h4>
+              <label class="filter-option"><input type="radio" name="category" value="all" checked onchange="applyFilters()"> All</label>
+              <label class="filter-option"><input type="radio" name="category" value="electronics" onchange="applyFilters()"> Electronics</label>
+              <label class="filter-option"><input type="radio" name="category" value="fashion" onchange="applyFilters()"> Fashion</label>
+              <label class="filter-option"><input type="radio" name="category" value="home" onchange="applyFilters()"> Home & Living</label>
+              <label class="filter-option"><input type="radio" name="category" value="accessories" onchange="applyFilters()"> Accessories</label>
+            </div>
+            <div class="filter-group">
+              <h4>Price Range</h4>
+              <label class="filter-option"><input type="radio" name="price" value="all" checked onchange="applyFilters()"> All Prices</label>
+              <label class="filter-option"><input type="radio" name="price" value="0-50" onchange="applyFilters()"> Under $50</label>
+              <label class="filter-option"><input type="radio" name="price" value="50-100" onchange="applyFilters()"> $50 - $100</label>
+              <label class="filter-option"><input type="radio" name="price" value="100-200" onchange="applyFilters()"> $100 - $200</label>
+              <label class="filter-option"><input type="radio" name="price" value="200-999" onchange="applyFilters()"> $200+</label>
+            </div>
+            <div class="filter-group">
+              <h4>Sort By</h4>
+              <select class="filter-select" id="sortSelect" onchange="applyFilters()">
+                <option value="featured">Featured</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="name">Name A-Z</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </div>
+          </aside>
+          <!-- Products Grid -->
+          <div class="products-grid" id="allProducts"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== PRODUCT DETAIL PAGE ========== -->
+  <main class="page" id="page-product-detail">
+    <section class="section">
+      <div class="container">
+        <button class="btn-back" onclick="showPage('products')">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+          Back to Shop
+        </button>
+        <div class="product-detail" id="productDetail"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== CART PAGE ========== -->
+  <main class="page" id="page-cart">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Shopping Cart</h2>
+          <p class="section-subtitle" id="cartItemCount">Your cart is empty</p>
+        </div>
+        <div class="cart-layout" id="cartLayout">
+          <div class="cart-items" id="cartItems"></div>
+          <div class="cart-summary" id="cartSummary">
+            <h3>Order Summary</h3>
+            <div class="summary-row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+            <div class="summary-row"><span>Shipping</span><span id="shipping">$0.00</span></div>
+            <div class="summary-row"><span>Tax (8%)</span><span id="tax">$0.00</span></div>
+            <div class="summary-row discount-row" id="discountRow" style="display:none"><span>Discount</span><span id="discountAmount">-$0.00</span></div>
+            <hr>
+            <div class="summary-row total"><span>Total</span><span id="totalPrice">$0.00</span></div>
+            <div class="promo-input">
+              <input type="text" placeholder="Promo code" id="promoInput">
+              <button class="btn btn-sm" onclick="applyPromo()">Apply</button>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="showPage('checkout')" id="checkoutBtn">Proceed to Checkout</button>
+            <button class="btn btn-outline btn-full" onclick="showPage('products')">Continue Shopping</button>
+          </div>
+        </div>
+        <div class="empty-state" id="emptyCart" style="display:none">
+          <svg width="80" height="80" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <h3>Your cart is empty</h3>
+          <p>Looks like you haven't added anything yet.</p>
+          <button class="btn btn-primary" onclick="showPage('products')">Start Shopping</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== WISHLIST PAGE ========== -->
+  <main class="page" id="page-wishlist">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Wishlist</h2>
+          <p class="section-subtitle" id="wishlistCount">Your wishlist is empty</p>
+        </div>
+        <div class="products-grid" id="wishlistItems"></div>
+        <div class="empty-state" id="emptyWishlist" style="display:none">
+          <svg width="80" height="80" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <h3>Your wishlist is empty</h3>
+          <p>Save items you love for later.</p>
+          <button class="btn btn-primary" onclick="showPage('products')">Browse Products</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== CHECKOUT PAGE ========== -->
+  <main class="page" id="page-checkout">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Checkout</h2>
+        </div>
+        <!-- Progress Steps -->
+        <div class="checkout-steps">
+          <div class="step active" data-step="1"><span class="step-num">1</span><span class="step-label">Shipping</span></div>
+          <div class="step-line"></div>
+          <div class="step" data-step="2"><span class="step-num">2</span><span class="step-label">Payment</span></div>
+          <div class="step-line"></div>
+          <div class="step" data-step="3"><span class="step-num">3</span><span class="step-label">Review</span></div>
+        </div>
+
+        <div class="checkout-layout">
+          <!-- Step 1: Shipping -->
+          <div class="checkout-form" id="step-shipping">
+            <h3>Shipping Information</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" id="firstName" placeholder="John" required>
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" id="lastName" placeholder="Doe" required>
+              </div>
+              <div class="form-group full-width">
+                <label>Email</label>
+                <input type="email" id="email" placeholder="john@example.com" required>
+              </div>
+              <div class="form-group full-width">
+                <label>Address</label>
+                <input type="text" id="address" placeholder="123 Main Street" required>
+              </div>
+              <div class="form-group">
+                <label>City</label>
+                <input type="text" id="city" placeholder="New York" required>
+              </div>
+              <div class="form-group">
+                <label>State</label>
+                <input type="text" id="state" placeholder="NY" required>
+              </div>
+              <div class="form-group">
+                <label>ZIP Code</label>
+                <input type="text" id="zip" placeholder="10001" required>
+              </div>
+              <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" id="phone" placeholder="+1 (555) 123-4567">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-outline" onclick="showPage('cart')">Back to Cart</button>
+              <button class="btn btn-primary" onclick="goToStep(2)">Continue to Payment</button>
+            </div>
+          </div>
+
+          <!-- Step 2: Payment -->
+          <div class="checkout-form" id="step-payment" style="display:none">
+            <h3>Payment Method</h3>
+            <div class="payment-methods">
+              <label class="payment-option active">
+                <input type="radio" name="payment" value="card" checked onchange="switchPayment(this.value)">
+                <div class="payment-label">
+                  <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+                  Credit / Debit Card
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="paypal" onchange="switchPayment(this.value)">
+                <div class="payment-label">
+                  <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797H9.603c-.564 0-1.04.408-1.13.964L7.076 21.337z"/></svg>
+                  PayPal
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="apple" onchange="switchPayment(this.value)">
+                <div class="payment-label">
+                  <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83z"/></svg>
+                  Apple Pay
+                </div>
+              </label>
+            </div>
+            <div id="cardForm">
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label>Card Number</label>
+                  <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCardNumber(this)">
+                </div>
+                <div class="form-group full-width">
+                  <label>Name on Card</label>
+                  <input type="text" id="cardName" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                  <label>Expiry Date</label>
+                  <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)">
+                </div>
+                <div class="form-group">
+                  <label>CVV</label>
+                  <input type="text" id="cardCVV" placeholder="123" maxlength="4">
+                </div>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-outline" onclick="goToStep(1)">Back</button>
+              <button class="btn btn-primary" onclick="goToStep(3)">Review Order</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Review -->
+          <div class="checkout-form" id="step-review" style="display:none">
+            <h3>Order Review</h3>
+            <div class="review-section">
+              <h4>Shipping Address</h4>
+              <p id="reviewAddress"></p>
+            </div>
+            <div class="review-section">
+              <h4>Payment Method</h4>
+              <p id="reviewPayment"></p>
+            </div>
+            <div class="review-section">
+              <h4>Order Items</h4>
+              <div id="reviewItems"></div>
+            </div>
+            <div class="review-section">
+              <div class="summary-row total"><span>Total</span><span id="reviewTotal">$0.00</span></div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-outline" onclick="goToStep(2)">Back</button>
+              <button class="btn btn-primary btn-lg" onclick="placeOrder()">Place Order</button>
+            </div>
+          </div>
+
+          <!-- Checkout Summary Sidebar -->
+          <div class="checkout-summary" id="checkoutSummary"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== ORDER CONFIRMATION ========== -->
+  <main class="page" id="page-confirmation">
+    <section class="section">
+      <div class="container">
+        <div class="confirmation-box">
+          <div class="confirmation-icon">
+            <svg width="64" height="64" fill="none" stroke="#22c55e" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h2>Order Confirmed!</h2>
+          <p class="order-number">Order #<span id="orderNumber"></span></p>
+          <p>Thank you for your purchase. You'll receive a confirmation email shortly.</p>
+          <div class="confirmation-actions">
+            <button class="btn btn-primary" onclick="showPage('home')">Continue Shopping</button>
+            <button class="btn btn-outline" onclick="showPage('profile')">View Orders</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== PROFILE PAGE ========== -->
+  <main class="page" id="page-profile">
+    <section class="section">
+      <div class="container">
+        <div class="profile-layout">
+          <aside class="profile-sidebar">
+            <div class="profile-avatar">
+              <div class="avatar-lg" style="background: linear-gradient(135deg, #667eea, #764ba2);">JD</div>
+              <h3>John Doe</h3>
+              <p>john@example.com</p>
+            </div>
+            <nav class="profile-nav">
+              <a href="#" class="profile-link active" onclick="showProfileTab('orders')">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/></svg>
+                My Orders
+              </a>
+              <a href="#" class="profile-link" onclick="showProfileTab('settings')">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                Settings
+              </a>
+              <a href="#" class="profile-link" onclick="showProfileTab('addresses')">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Addresses
+              </a>
+            </nav>
+          </aside>
+          <div class="profile-content">
+            <!-- Orders Tab -->
+            <div class="profile-tab active" id="tab-orders">
+              <h3>My Orders</h3>
+              <div id="ordersList" class="orders-list"></div>
+              <div class="empty-state" id="emptyOrders">
+                <svg width="60" height="60" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/></svg>
+                <h3>No orders yet</h3>
+                <p>When you place an order, it will appear here.</p>
+                <button class="btn btn-primary" onclick="showPage('products')">Start Shopping</button>
+              </div>
+            </div>
+            <!-- Settings Tab -->
+            <div class="profile-tab" id="tab-settings">
+              <h3>Account Settings</h3>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>First Name</label>
+                  <input type="text" value="John">
+                </div>
+                <div class="form-group">
+                  <label>Last Name</label>
+                  <input type="text" value="Doe">
+                </div>
+                <div class="form-group full-width">
+                  <label>Email</label>
+                  <input type="email" value="john@example.com">
+                </div>
+                <div class="form-group full-width">
+                  <label>Phone</label>
+                  <input type="tel" value="+1 (555) 123-4567">
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="showToast('Settings saved!')">Save Changes</button>
+            </div>
+            <!-- Addresses Tab -->
+            <div class="profile-tab" id="tab-addresses">
+              <h3>Saved Addresses</h3>
+              <div class="address-card">
+                <div class="address-badge">Default</div>
+                <p><strong>John Doe</strong></p>
+                <p>123 Main Street<br>New York, NY 10001<br>United States</p>
+                <p>+1 (555) 123-4567</p>
+                <div class="address-actions">
+                  <button class="btn btn-sm btn-outline">Edit</button>
+                  <button class="btn btn-sm btn-outline">Delete</button>
+                </div>
+              </div>
+              <button class="btn btn-outline" onclick="showToast('Address form coming soon!')">+ Add New Address</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== ABOUT PAGE ========== -->
+  <main class="page" id="page-about">
+    <section class="section">
+      <div class="container">
+        <div class="about-hero">
+          <h1 class="section-title">About <span class="gradient-text">LUXE</span></h1>
+          <p class="section-subtitle">We believe great design should be accessible to everyone. Founded in 2024, LUXE curates the finest products from around the world, bringing them to your doorstep with care and style.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-card">
+            <div class="about-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+              <svg width="32" height="32" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Quality Guaranteed</h3>
+            <p>Every product is vetted for quality. We stand behind everything we sell with a 30-day guarantee.</p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+              <svg width="32" height="32" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Sustainable</h3>
+            <p>We partner with eco-conscious brands and use recyclable packaging for all shipments.</p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+              <svg width="32" height="32" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Community First</h3>
+            <p>Built by shoppers, for shoppers. Your feedback shapes every feature we build.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== CONTACT PAGE ========== -->
+  <main class="page" id="page-contact">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="section-subtitle">We'd love to hear from you</p>
+        </div>
+        <div class="contact-layout">
+          <div class="contact-info">
+            <div class="contact-item">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <div><strong>Email</strong><p>hello@luxestore.com</p></div>
+            </div>
+            <div class="contact-item">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <div><strong>Phone</strong><p>+1 (555) 123-4567</p></div>
+            </div>
+            <div class="contact-item">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div><strong>Address</strong><p>123 Commerce St, New York, NY 10001</p></div>
+            </div>
+          </div>
+          <form class="contact-form" onsubmit="event.preventDefault(); showToast('Message sent! We\'ll get back to you soon.');">
+            <div class="form-group">
+              <label>Name</label>
+              <input type="text" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+              <label>Subject</label>
+              <input type="text" placeholder="How can we help?">
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea rows="5" placeholder="Your message..." required></textarea>
+            </div>
+            <button class="btn btn-primary btn-full" type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3 class="logo">LUXE</h3>
+          <p>Premium curated products for the modern lifestyle. Quality, style, and sustainability.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Twitter"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+            <a href="#" aria-label="Instagram"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" aria-label="GitHub"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="#" onclick="filterByCategory('electronics')">Electronics</a>
+          <a href="#" onclick="filterByCategory('fashion')">Fashion</a>
+          <a href="#" onclick="filterByCategory('home')">Home & Living</a>
+          <a href="#" onclick="filterByCategory('accessories')">Accessories</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#" onclick="showPage('about')">About Us</a>
+          <a href="#" onclick="showPage('contact')">Contact</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">FAQ</a>
+          <a href="#">Shipping</a>
+          <a href="#">Returns</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 LUXE. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
